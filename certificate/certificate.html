@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Certificate of Completion — Agent-Ready</title>
+<style>
+  /* ---- Premium display + body fonts (graceful fallback if offline) ---- */
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Great+Vibes&display=swap');
+
+  :root {
+    --navy-0:#070b16;
+    --navy-1:#0b1124;
+    --navy-2:#101a36;
+    --navy-3:#16233f;
+    --ink:#eef2fb;
+    --muted:#9fb0d0;
+    --gold-1:#f7e7af;
+    --gold-2:#d4af37;
+    --gold-3:#b8902c;
+    --gold-soft:rgba(212,175,55,.5);
+    --line:rgba(212,175,55,.32);
+  }
+
+  * { box-sizing:border-box; }
+
+  html,body {
+    margin:0; padding:0;
+    background:#1b1f2a;
+    color:var(--ink);
+    font-family:'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+
+  /* ---------------- Screen toolbar (never prints) ---------------- */
+  .toolbar {
+    position:sticky; top:0; z-index:50;
+    display:flex; gap:16px; align-items:center; justify-content:center;
+    flex-wrap:wrap;
+    padding:14px 20px;
+    background:linear-gradient(180deg,#0c1124,#0c112400);
+    font-family:'Segoe UI', system-ui, sans-serif;
+    font-size:13.5px; color:#c7d2ec;
+  }
+  .toolbar b { color:var(--gold-1); }
+  .toolbar button {
+    cursor:pointer; border:1px solid var(--gold-2);
+    background:linear-gradient(180deg,var(--gold-1),var(--gold-2));
+    color:#241c05; font-weight:700; letter-spacing:.04em;
+    padding:9px 18px; border-radius:999px;
+    font-family:'Segoe UI', system-ui, sans-serif; font-size:13px;
+    box-shadow:0 6px 18px rgba(0,0,0,.35);
+    transition:transform .08s ease, box-shadow .2s ease;
+  }
+  .toolbar button:hover { transform:translateY(-1px); box-shadow:0 10px 24px rgba(0,0,0,.45); }
+  .toolbar .hint { opacity:.8; }
+
+  .sheet { display:flex; flex-direction:column; align-items:center; gap:34px; padding:30px 16px 60px; }
+
+  /* ---------------- The certificate page ---------------- */
+  .certificate {
+    position:relative;
+    width:297mm; height:210mm;            /* A4 landscape */
+    background:
+      radial-gradient(120% 130% at 50% -10%, #1b2a4d 0%, var(--navy-2) 38%, var(--navy-1) 72%, var(--navy-0) 100%);
+    color:var(--ink);
+    overflow:hidden;
+    box-shadow:0 30px 80px rgba(0,0,0,.55);
+  }
+
+  /* Guilloché-ish texture: faint crosshatch of gold lines */
+  .certificate::before {
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:.05;
+    background-image:
+      repeating-linear-gradient(45deg, var(--gold-2) 0 1px, transparent 1px 13px),
+      repeating-linear-gradient(-45deg, var(--gold-2) 0 1px, transparent 1px 13px);
+    mask-image:radial-gradient(120% 120% at 50% 50%, #000 40%, transparent 78%);
+  }
+
+  /* Double gold frame */
+  .frame {
+    position:absolute; inset:12mm;
+    border:1.6px solid var(--gold-soft);
+    box-shadow:inset 0 0 0 5px rgba(255,255,255,.02), inset 0 0 0 6.5px var(--line);
+    padding:8mm 14mm;
+    display:flex; flex-direction:column;
+  }
+  .frame::after { /* thin inner hairline */
+    content:""; position:absolute; inset:5mm;
+    border:0.8px solid rgba(212,175,55,.22);
+    pointer-events:none;
+  }
+
+  /* Corner flourishes */
+  .corner { position:absolute; width:26mm; height:26mm; opacity:.85; }
+  .corner svg { width:100%; height:100%; display:block; }
+  .corner.tl { top:9mm;  left:9mm; }
+  .corner.tr { top:9mm;  right:9mm; transform:scaleX(-1); }
+  .corner.bl { bottom:9mm; left:9mm; transform:scaleY(-1); }
+  .corner.br { bottom:9mm; right:9mm; transform:scale(-1,-1); }
+
+  /* ---- Header ---- */
+  .eyebrow {
+    text-align:center; letter-spacing:.46em; text-transform:uppercase;
+    font-family:'Segoe UI', system-ui, sans-serif; font-weight:600;
+    font-size:11px; color:var(--gold-2); margin:2mm 0 0;
+  }
+  .monogram { display:flex; justify-content:center; margin:0.5mm 0 1mm; }
+  .monogram svg { width:19mm; height:19mm; }
+
+  .title {
+    text-align:center; margin:0;
+    font-family:'Cinzel', 'Trajan Pro', Georgia, serif; font-weight:700;
+    font-size:34px; line-height:1.04; letter-spacing:.06em;
+    background:linear-gradient(180deg,#fff7df 0%, var(--gold-1) 35%, var(--gold-2) 70%, var(--gold-3) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    text-shadow:0 1px 0 rgba(0,0,0,.25);
+  }
+  .title .small { display:block; font-size:16px; letter-spacing:.5em; margin-top:3mm; color:transparent; }
+
+  .rule { display:flex; align-items:center; justify-content:center; gap:10px; margin:3mm auto 0; width:120mm; }
+  .rule .ln { height:1px; flex:1; background:linear-gradient(90deg,transparent,var(--gold-2),transparent); }
+  .rule .dot { width:6px; height:6px; transform:rotate(45deg); background:var(--gold-2); box-shadow:0 0 10px var(--gold-soft); }
+
+  /* ---- Body ---- */
+  .body { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  .presented { font-size:17px; color:var(--muted); letter-spacing:.08em; margin:0; }
+  .recipient {
+    font-family:'Cinzel', Georgia, serif; font-weight:600;
+    font-size:38px; line-height:1.1; margin:3mm 0 2mm; color:#fff;
+    letter-spacing:.02em;
+    min-width:160mm; padding:0 8mm 2.5mm;
+    border-bottom:1.4px solid var(--line);
+    outline:none;
+  }
+  .recipient:focus { border-bottom-color:var(--gold-2); }
+  .recipient.placeholder { color:#8ea0c4; font-style:italic; font-weight:500; }
+
+  .statement {
+    max-width:200mm; font-size:16.5px; line-height:1.45; color:#dfe6f6; margin:0 auto;
+  }
+  .statement b { color:var(--gold-1); font-weight:600; }
+  .course {
+    font-family:'Cinzel', Georgia, serif; font-size:17px; letter-spacing:.03em;
+    color:#fff; margin:3mm 0 0;
+  }
+  .pillars { margin:3.5mm 0 0; display:flex; gap:10mm; justify-content:center; font-family:'Segoe UI',system-ui,sans-serif; }
+  .pillars span { font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold-2); }
+  .pillars i { color:var(--muted); font-style:normal; padding-right:10mm; border-right:1px solid var(--line); }
+
+  /* ---- Footer: signature / seal / date ---- */
+  .footer { display:flex; align-items:flex-end; justify-content:space-between; margin-top:4mm; margin-bottom:1mm; position:relative; z-index:2; }
+  .sigblock { width:78mm; text-align:center; }
+  .sigline { height:10mm; display:flex; align-items:flex-end; justify-content:center; }
+  .sig-script { font-family:'Great Vibes','Segoe Script',cursive; font-size:30px; color:#ede3bf; opacity:.55; transform:translateY(3px); }
+  .sigblock .ln { border-top:1.3px solid var(--gold-soft); margin-top:2mm; }
+  .sigblock .who { font-family:'Cinzel',Georgia,serif; font-size:15px; letter-spacing:.05em; color:#fff; margin-top:2.5mm; }
+  .sigblock .role { font-family:'Segoe UI',system-ui,sans-serif; font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold-2); margin-top:1mm; }
+  .dateval { outline:none; border-bottom:1.2px solid transparent; padding:0 4px; color:#fff; }
+  .dateval:focus { border-bottom-color:var(--gold-2); }
+
+  /* Wax/foil seal */
+  .seal { width:36mm; height:36mm; position:relative; filter:drop-shadow(0 8px 16px rgba(0,0,0,.5)); }
+  .seal svg { width:100%; height:100%; }
+
+  /* ---- Credential strip ---- */
+  .credential {
+    position:absolute; left:0; right:0; bottom:4.5mm; text-align:center;
+    font-family:'Segoe UI', system-ui, sans-serif; font-size:9.5px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--muted);
+  }
+  .credential b { color:var(--gold-2); }
+
+  /* ============ BACK (transcript) ============ */
+  .back .frame { justify-content:flex-start; }
+  .back .title { font-size:30px; }
+  .back-grid { display:grid; grid-template-columns:1.35fr 1fr; gap:12mm; margin-top:5mm; flex:1; }
+  .panel h3 {
+    font-family:'Segoe UI',system-ui,sans-serif; font-size:12px; letter-spacing:.24em;
+    text-transform:uppercase; color:var(--gold-2); margin:0 0 3mm; padding-bottom:2mm;
+    border-bottom:1px solid var(--line);
+  }
+  table.rec { width:100%; border-collapse:collapse; font-size:14.5px; }
+  table.rec th { text-align:left; font-family:'Segoe UI',system-ui,sans-serif; font-size:10.5px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--muted); padding:0 0 2.5mm; font-weight:600; }
+  table.rec td { padding:1.9mm 0; border-top:1px solid rgba(212,175,55,.16); color:#e7ecfa; }
+  table.rec td.hrs, table.rec th.hrs { text-align:right; font-variant-numeric:tabular-nums; color:var(--gold-1); }
+  table.rec .mod { font-family:'Cinzel',Georgia,serif; color:#fff; }
+  table.rec .sub { color:var(--muted); font-size:11.5px; }
+  table.rec tr.total td { border-top:1.6px solid var(--gold-soft); font-weight:700; color:#fff; padding-top:2.2mm; }
+  table.rec tr.total td.hrs { color:var(--gold-1); font-size:16px; }
+
+  .cat { margin-bottom:5.5mm; }
+  .cat .row { display:flex; justify-content:space-between; font-size:13.5px; margin-bottom:1.6mm; }
+  .cat .row b { font-family:'Segoe UI',system-ui,sans-serif; font-weight:600; letter-spacing:.04em; color:#fff; }
+  .cat .row .h { color:var(--gold-1); font-variant-numeric:tabular-nums; }
+  .bar { height:7px; border-radius:6px; background:rgba(255,255,255,.06); overflow:hidden; }
+  .bar > i { display:block; height:100%; border-radius:6px;
+    background:linear-gradient(90deg,var(--gold-3),var(--gold-1)); box-shadow:0 0 10px var(--gold-soft); }
+
+  .competency { margin-top:3mm; }
+  .competency li { list-style:none; padding-left:8mm; position:relative; font-size:12px; line-height:1.38; color:#dfe6f6; margin-bottom:0.9mm; }
+  .competency li::before { content:"✓"; position:absolute; left:0; color:var(--gold-2); font-weight:700; }
+
+  .back .credential { bottom:8mm; }
+  .issuer { text-align:center; margin-top:5mm; font-size:13px; color:var(--muted); }
+  .issuer b { color:#fff; font-family:'Cinzel',Georgia,serif; font-weight:600; letter-spacing:.04em; }
+
+  /* ---------------- Print ---------------- */
+  @page { size:A4 landscape; margin:0; }
+  @media print {
+    html,body { background:#fff; }
+    .toolbar { display:none !important; }
+    .sheet { gap:0; padding:0; }
+    .certificate { box-shadow:none; page-break-after:always; break-after:page; }
+    .certificate:last-child { page-break-after:auto; break-after:auto; }
+  }
+
+  /* Fit-to-screen scaling for smaller windows */
+  @media screen and (max-width:1240px) {
+    .certificate { transform:scale(.78); transform-origin:top center; margin-bottom:-46mm; }
+  }
+  @media screen and (max-width:980px) {
+    .certificate { transform:scale(.6); margin-bottom:-84mm; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <span class="hint">✦ Click the <b>name</b> and <b>date</b> on the certificate to edit them.</span>
+    <button onclick="window.print()">Print / Save as PDF</button>
+    <span class="hint">In the print dialog, enable <b>Background graphics</b> and choose <b>Landscape</b>.</span>
+  </div>
+
+  <main class="sheet">
+
+    <!-- ============================ FRONT ============================ -->
+    <section class="certificate front" aria-label="Certificate front">
+      <div class="frame">
+
+        <!-- corner flourishes -->
+        <div class="corner tl">{{CORNER}}</div>
+        <div class="corner tr">{{CORNER}}</div>
+        <div class="corner bl">{{CORNER}}</div>
+        <div class="corner br">{{CORNER}}</div>
+
+        <p class="eyebrow">Certified Readiness Program</p>
+
+        <div class="monogram">
+          <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="gMono" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff7df"/><stop offset=".5" stop-color="#f7e7af"/>
+                <stop offset="1" stop-color="#d4af37"/>
+              </linearGradient>
+            </defs>
+            <path d="M50 4 L88 26 V74 L50 96 L12 74 V26 Z" stroke="url(#gMono)" stroke-width="2" fill="rgba(212,175,55,.05)"/>
+            <path d="M50 12 L81 30 V70 L50 88 L19 70 V30 Z" stroke="rgba(212,175,55,.35)" stroke-width="1"/>
+            <text x="50" y="60" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="30" font-weight="700" fill="url(#gMono)">AR</text>
+          </svg>
+        </div>
+
+        <h1 class="title">Certificate of Completion<span class="small"></span></h1>
+
+        <div class="rule"><span class="ln"></span><span class="dot"></span><span class="ln"></span></div>
+
+        <div class="body">
+          <p class="presented">This certificate is proudly presented to</p>
+
+          <div class="recipient placeholder" contenteditable="true"
+               spellcheck="false"
+               data-placeholder="[ Student Name ]"
+               onfocus="clearPH(this)" onblur="restorePH(this)">[ Student Name ]</div>
+
+          <p class="statement">
+            for successfully completing the <b>28-hour</b> intensive readiness program
+            <span class="course">“Agent-Ready: Foundations for the Hugging Face AI Agents Course,”</span><br/>
+            demonstrating applied mastery of <b>Python</b>, <b>LLM Foundations</b>, and <b>APIs &amp; JSON</b>,
+            and building, evaluating, and shipping a working <b>AI&nbsp;agent</b> from first principles.
+          </p>
+
+          <div class="pillars">
+            <span><i>Python</i></span><span><i>LLM Foundations</i></span><span>APIs &amp; JSON</span>
+          </div>
+        </div>
+
+        <div class="footer">
+          <!-- Signature -->
+          <div class="sigblock">
+            <div class="sigline"><span class="sig-script">Lorenzo J. Ireland</span></div>
+            <div class="ln"></div>
+            <div class="who">Lorenzo J. Ireland</div>
+            <div class="role">Instructor &amp; Course Author</div>
+          </div>
+
+          <!-- Seal -->
+          <div class="seal">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <defs>
+                <radialGradient id="sealFill" cx="50%" cy="42%" r="60%">
+                  <stop offset="0" stop-color="#1d2c50"/><stop offset="1" stop-color="#0b1124"/>
+                </radialGradient>
+                <linearGradient id="sealGold" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fff7df"/><stop offset=".5" stop-color="#e8c860"/>
+                  <stop offset="1" stop-color="#b8902c"/>
+                </linearGradient>
+                <path id="circ" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/>
+              </defs>
+              <circle cx="100" cy="100" r="92" fill="url(#sealGold)"/>
+              <circle cx="100" cy="100" r="86" fill="url(#sealFill)" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+              <circle cx="100" cy="100" r="63" fill="none" stroke="url(#sealGold)" stroke-width="2"/>
+              <text font-family="'Segoe UI',system-ui,sans-serif" font-size="13" font-weight="700"
+                    letter-spacing="3" fill="url(#sealGold)">
+                <textPath href="#circ" startOffset="0%">• AGENT-READY • FOUNDATIONS • CERTIFIED •</textPath>
+              </text>
+              <!-- star -->
+              <path d="M100 60 l9.5 19.3 21.3 3.1 -15.4 15 3.6 21.2 -19-10 -19 10 3.6-21.2 -15.4-15 21.3-3.1 Z"
+                    fill="url(#sealGold)"/>
+              <text x="100" y="150" text-anchor="middle" font-family="Cinzel,Georgia,serif"
+                    font-size="12" letter-spacing="2" fill="#f7e7af">2026</text>
+            </svg>
+          </div>
+
+          <!-- Date -->
+          <div class="sigblock">
+            <div class="sigline"></div>
+            <div class="ln"></div>
+            <div class="who"><span id="dateval" class="dateval" contenteditable="true" spellcheck="false">June 17, 2026</span></div>
+            <div class="role">Date of Completion</div>
+          </div>
+        </div>
+
+        <div class="credential">
+          Credential ID <b id="credId">AR-FND-2026-0001</b> &nbsp;·&nbsp; Verify against your completed
+          deliverables &amp; Final Assessment &nbsp;·&nbsp; Agent-Ready Foundations
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ BACK ============================ -->
+    <section class="certificate back" aria-label="Certificate back — program record">
+      <div class="frame">
+        <div class="corner tl">{{CORNER}}</div>
+        <div class="corner tr">{{CORNER}}</div>
+        <div class="corner bl">{{CORNER}}</div>
+        <div class="corner br">{{CORNER}}</div>
+
+        <p class="eyebrow">Official Program Record</p>
+        <h1 class="title">Transcript &amp; Hours</h1>
+        <div class="rule"><span class="ln"></span><span class="dot"></span><span class="ln"></span></div>
+
+        <div class="back-grid">
+          <!-- Left: hours by module -->
+          <div class="panel">
+            <h3>Hours by Module</h3>
+            <table class="rec">
+              <thead>
+                <tr><th>Module</th><th class="hrs">Hours</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="mod">0 · Onboarding &amp; Setup</span><br/><span class="sub">Environment, Hugging Face account, tooling</span></td>
+                  <td class="hrs">2</td>
+                </tr>
+                <tr>
+                  <td><span class="mod">1 · Python Foundations</span><br/><span class="sub">Functions, type hints, docstrings, decorators, errors</span></td>
+                  <td class="hrs">8</td>
+                </tr>
+                <tr>
+                  <td><span class="mod">2 · LLM Foundations</span><br/><span class="sub">Tokens, messages, chat templates, prompting, ReAct</span></td>
+                  <td class="hrs">8</td>
+                </tr>
+                <tr>
+                  <td><span class="mod">3 · APIs &amp; JSON</span><br/><span class="sub">JSON, HTTP, requests, auth/retries, tool-wrapping</span></td>
+                  <td class="hrs">6</td>
+                </tr>
+                <tr>
+                  <td><span class="mod">4 · Capstone</span><br/><span class="sub">Build, evaluate &amp; ship a working multi-tool agent</span></td>
+                  <td class="hrs">4</td>
+                </tr>
+                <tr class="total">
+                  <td>Total Guided Hours</td>
+                  <td class="hrs">28</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="competency">
+              <h3 style="margin-top:4mm">Competencies Demonstrated</h3>
+              <ul style="margin:0;padding:0">
+                <li>Authored typed, docstringed, validated Python functions fit to serve as agent tools.</li>
+                <li>Structured LLM conversations and elicited reliable, parseable JSON output.</li>
+                <li>Consumed REST APIs with robust error handling, retries, and backoff.</li>
+                <li>Implemented the Thought → Action → Observation loop by hand and with smolagents.</li>
+                <li>Evaluated an agent with a test harness and reasoned about safety &amp; prompt injection.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right: categories completed -->
+          <div class="panel">
+            <h3>Categories Completed</h3>
+
+            <div class="cat">
+              <div class="row"><b>Python</b><span class="h">10 hrs</span></div>
+              <div class="bar"><i style="width:100%"></i></div>
+            </div>
+            <div class="cat">
+              <div class="row"><b>LLM Foundations</b><span class="h">8 hrs</span></div>
+              <div class="bar"><i style="width:80%"></i></div>
+            </div>
+            <div class="cat">
+              <div class="row"><b>APIs &amp; JSON</b><span class="h">6 hrs</span></div>
+              <div class="bar"><i style="width:60%"></i></div>
+            </div>
+            <div class="cat">
+              <div class="row"><b>Integration · Capstone</b><span class="h">4 hrs</span></div>
+              <div class="bar"><i style="width:40%"></i></div>
+            </div>
+
+            <h3 style="margin-top:8mm">Assessment</h3>
+            <table class="rec">
+              <tbody>
+                <tr><td>Checkpoint Projects</td><td class="hrs">3 / 3</td></tr>
+                <tr><td>Capstone Agent</td><td class="hrs">Passed</td></tr>
+                <tr><td>Final Assessment (≥ 16/20)</td><td class="hrs">Passed</td></tr>
+                <tr class="total"><td>Result</td><td class="hrs">Complete</td></tr>
+              </tbody>
+            </table>
+
+            <p class="issuer">
+              Issued by <b>Lorenzo J. Ireland</b><br/>
+              Agent-Ready · Foundations for the Hugging Face AI Agents Course
+            </p>
+          </div>
+        </div>
+
+        <div class="credential">
+          Credential ID <b id="credId2">AR-FND-2026-0001</b> &nbsp;·&nbsp; 28 Guided Hours
+          &nbsp;·&nbsp; Python · LLM · APIs &amp; JSON · Integration
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<script>
+  // ---- Corner flourish SVG injected into every .corner ----
+  var CORNER = '<svg viewBox="0 0 100 100" fill="none">\
+    <path d="M2 2 H46 M2 2 V46" stroke="#d4af37" stroke-width="1.6" stroke-linecap="round"/>\
+    <path d="M2 12 C26 12 12 26 12 50" stroke="rgba(212,175,55,.55)" stroke-width="1.2" fill="none"/>\
+    <path d="M12 2 C12 26 26 12 50 12" stroke="rgba(212,175,55,.55)" stroke-width="1.2" fill="none"/>\
+    <circle cx="2" cy="2" r="2.4" fill="#f7e7af"/>\
+    <path d="M18 18 q10 -6 18 -4 q-2 8 -4 10 q-8 -2 -14 -6Z" fill="rgba(212,175,55,.30)"/>\
+  </svg>';
+  document.querySelectorAll('.corner').forEach(function(c){ c.innerHTML = CORNER; });
+
+  // ---- Editable placeholder handling for the recipient name ----
+  function clearPH(el){ if(el.classList.contains('placeholder')){ el.textContent=''; el.classList.remove('placeholder'); } }
+  function restorePH(el){
+    if(!el.textContent.trim()){ el.textContent = el.dataset.placeholder; el.classList.add('placeholder'); }
+  }
+
+  // ---- Default the date to today (editable) ----
+  (function(){
+    try {
+      var d = new Date();
+      var fmt = d.toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+      document.getElementById('dateval').textContent = fmt;
+    } catch(e){ /* keep fallback text */ }
+  })();
+
+  // ---- Lightweight credential ID (stable per page load) ----
+  (function(){
+    var n = Math.floor(1000 + Math.random()*9000);
+    var id = 'AR-FND-2026-' + n;
+    document.getElementById('credId').textContent = id;
+    document.getElementById('credId2').textContent = id;
+  })();
+</script>
+</body>
+</html>
